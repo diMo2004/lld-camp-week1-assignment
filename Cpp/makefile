@@ -1,12 +1,20 @@
+# OS detection for cross-platform execution
+ifdef OS
+   RUN = 
+else
+   RUN = ./
+endif
+
 # Local C++ commands
 run1:
-	g++ -std=c++17 -o 01-invoice-src-ocp 01-invoice-src-ocp.cpp && ./01-invoice-src-ocp
+	g++ -std=c++17 -o 01-invoice-src-ocp 01-invoice-src-ocp.cpp && $(RUN)01-invoice-src-ocp
 
 run2:
-	g++ -std=c++17 -o 02-media-lsp-isp 02-media-lsp-isp.cpp && ./02-media-lsp-isp
+	g++ -std=c++17 -o 02-media-lsp-isp 02-media-lsp-isp.cpp && $(RUN)02-media-lsp-isp
 
 run3:
-	g++ -std=c++17 -o 03-notify-dip-ocp 03-notify-dip-ocp.cpp && ./03-notify-dip-ocp
+	g++ -std=c++17 -o 03-notify-dip-ocp 03-notify-dip-ocp.cpp && $(RUN)03-notify-dip-ocp
+
 
 # Docker commands
 build:
